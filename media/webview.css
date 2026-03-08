@@ -1,0 +1,600 @@
+/* ============================================
+   Déjà Claude - VS Code Theme-Aligned Styles
+   Uses VS Code CSS variables for automatic theme support
+   ============================================ */
+
+/* Base colors - using VS Code variables */
+:root {
+  /* Primary colors - inherit from VS Code theme */
+  --bg-primary: var(--vscode-editor-background);
+  --bg-secondary: var(--vscode-editorHoverWidget-background);
+  --bg-tertiary: var(--vscode-toolbar-hoverBackground);
+  --text-primary: var(--vscode-editor-foreground);
+  --text-secondary: var(--vscode-descriptionForeground);
+  --border-color: var(--vscode-panel-border);
+  --input-bg: var(--vscode-input-background);
+  --input-fg: var(--vscode-input-foreground);
+
+  /* User message bubble - use accent color if available, fallback */
+  --user-bubble: var(--vscode-textLink-foreground);
+  --user-bubble-dim: color-mix(in srgb, var(--user-bubble) 85%, transparent);
+
+  /* Assistant message bubble */
+  --assistant-bubble: var(--vscode-editorHoverWidget-background);
+  --assistant-bubble-border: var(--vscode-panel-border);
+
+  /* Code block background */
+  --code-bg: var(--vscode-textCodeBlock-background);
+
+  /* Interactive elements */
+  --hover-bg: var(--vscode-toolbar-hoverBackground);
+  --active-bg: var(--vscode-toolbar-activeBackground);
+
+  /* Accent colors */
+  --accent-color: var(--vscode-textLink-foreground);
+  --accent-hover: var(--vscode-textLink-activeForeground);
+
+  /* Button colors */
+  --button-bg: var(--vscode-button-background);
+  --button-fg: var(--vscode-button-foreground);
+  --button-hover: var(--vscode-button-hoverBackground);
+
+  /* Pin/gold color - maintain consistency */
+  --pin-color: #d4a517;
+  --pin-bg: color-mix(in srgb, var(--pin-color) 15%, transparent);
+}
+
+/* Reset & base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+/* Smooth transitions for interactive elements */
+button, a {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Fade in animation for content */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Message animations */
+.message {
+  transition: all 0.2s ease;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.message:hover {
+  transform: translateX(2px);
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ============================================
+   Header
+   ============================================ */
+
+.chat-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.header-title h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+  color: var(--text-primary);
+}
+
+.header-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.meta-project::before {
+  content: "📁 ";
+}
+
+.meta-date::before {
+  content: "📅 ";
+}
+
+.meta-count::before {
+  content: "💬 ";
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Action buttons */
+.action-btn {
+  background: var(--button-bg);
+  border: 1px solid var(--border-color);
+  color: var(--button-fg);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s;
+}
+
+.action-btn:hover {
+  background: var(--button-hover);
+}
+
+.action-btn.pinned {
+  background: var(--pin-bg);
+  border-color: var(--pin-color);
+  color: var(--pin-color);
+}
+
+.icon-star {
+  color: var(--pin-color);
+}
+
+/* ============================================
+   Messages Container
+   ============================================ */
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Message bubbles */
+.message {
+  position: relative;
+  padding: 12px;
+  border-radius: 8px;
+  max-width: 85%;
+}
+
+/* User message */
+.message.user {
+  align-self: flex-end;
+  background: var(--user-bubble);
+  color: var(--vscode-button-foreground);
+  margin-left: auto;
+}
+
+/* Assistant message */
+.message.assistant {
+  align-self: flex-start;
+  background: var(--assistant-bubble);
+  border: 1px solid var(--assistant-bubble-border);
+}
+
+/* Message header */
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  font-size: 12px;
+  padding-right: 100px; /* Make room for action buttons */
+}
+
+.message.user .message-header {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.message.assistant .message-header {
+  color: var(--text-secondary);
+}
+
+.message-role {
+  font-weight: 600;
+}
+
+.message-time {
+  opacity: 0.7;
+}
+
+/* Message content */
+.message-text {
+  font-size: var(--vscode-font-size);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.message.user .message-text {
+  color: inherit;
+}
+
+.message.assistant .message-text {
+  color: var(--text-primary);
+}
+
+/* ============================================
+   Message Action Buttons
+   ============================================ */
+
+.message-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.message:hover .message-actions {
+  opacity: 0.7;
+}
+
+.action-link-btn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 6px;
+  font-size: 12px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  min-width: 24px;
+  height: 24px;
+}
+
+.action-link-btn:hover {
+  opacity: 1 !important;
+  background: var(--hover-bg);
+  color: var(--text-primary);
+  border-color: var(--accent-color);
+}
+
+.action-link-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   Markdown Styling (Assistant Messages)
+   ============================================ */
+
+.message-markdown {
+  line-height: 0.85;
+}
+
+/* Reset ALL markdown elements */
+.message-markdown *,
+.message-markdown *::before,
+.message-markdown *::after {
+  line-height: 1 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Minimal spacing only between block elements */
+.message-markdown p + p,
+.message-markdown p + ul,
+.message-markdown p + ol,
+.message-markdown ul + p,
+.message-markdown ol + p {
+  margin-top: 3px !important;
+}
+
+/* Headings - slightly larger font */
+.message-markdown h1 { font-size: 1.3em; }
+.message-markdown h2 { font-size: 1.2em; }
+.message-markdown h3 { font-size: 1.1em; }
+
+/* Links */
+.message-markdown a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.message-markdown a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Inline code */
+.message-markdown code {
+  background: var(--code-bg);
+  padding: 0 4px;
+  border-radius: 2px;
+  font-family: var(--vscode-editor-font-family);
+  font-size: 0.9em;
+  color: var(--text-primary);
+}
+
+/* Code blocks */
+.message-markdown pre {
+  background: var(--code-bg);
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 8px 0;
+  border: 1px solid var(--border-color);
+}
+
+.message-markdown pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875em;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   Code Block Wrapper with Copy Button
+   ============================================ */
+
+.code-block-wrapper {
+  position: relative;
+  margin: 8px 0;
+}
+
+.code-block-wrapper pre {
+  margin: 0;
+  padding: 12px 48px 12px 12px;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: var(--vscode-font-family);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 10;
+}
+
+.code-block-wrapper:hover .copy-code-btn {
+  opacity: 1;
+}
+
+.copy-code-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.copy-code-btn.copied {
+  opacity: 1 !important;
+  background: var(--hover-bg);
+  color: var(--accent-color);
+}
+
+/* Language badge */
+.code-block-lang {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  font-family: var(--vscode-font-family);
+  letter-spacing: 0.5px;
+}
+
+/* Lists */
+.message-markdown ul,
+.message-markdown ol {
+  margin-left: 20px;
+  margin-bottom: 8px;
+}
+
+.message-markdown li {
+  margin-bottom: 3px;
+}
+
+/* Blockquotes */
+.message-markdown blockquote {
+  border-left: 3px solid var(--accent-color);
+  padding-left: 12px;
+  margin: 8px 0;
+  color: var(--text-secondary);
+}
+
+/* Tables */
+.message-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.message-markdown th,
+.message-markdown td {
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.message-markdown th {
+  background: var(--bg-secondary);
+  font-weight: 600;
+}
+
+/* Horizontal rule */
+.message-markdown hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 12px 0;
+}
+
+/* Images */
+.message-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* ============================================
+   Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-secondary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-color);
+}
+
+/* ============================================
+   Focus styles for accessibility
+   ============================================ */
+
+button:focus-visible {
+  outline: 1px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Print styles
+   ============================================ */
+
+@media print {
+  .copy-btn,
+  .header-actions {
+    display: none;
+  }
+
+  .message {
+    break-inside: avoid;
+  }
+}
+
+/* ============================================
+   Message Density Settings
+   ============================================ */
+
+/* Compact density */
+body.density-compact .message {
+  padding: 8px 12px;
+  gap: 12px;
+}
+
+body.density-compact .messages-container {
+  gap: 10px;
+}
+
+body.density-compact .message-header {
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+body.density-compact .message-text {
+  font-size: 0.9em;
+}
+
+body.density-compact .message-markdown {
+  line-height: 1.4;
+}
+
+body.density-compact .message-markdown p {
+  margin-bottom: 6px;
+}
+
+body.density-compact .code-block-wrapper {
+  margin: 6px 0;
+}
+
+body.density-compact .code-block-wrapper pre {
+  padding: 8px 48px 8px 8px;
+}
+
+/* Spacious density */
+body.density-spacious .message {
+  padding: 20px 20px;
+  gap: 20px;
+}
+
+body.density-spacious .messages-container {
+  gap: 20px;
+}
+
+body.density-spacious .message-header {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+body.density-spacious .message-text {
+  font-size: 1.05em;
+  line-height: 1.7;
+}
+
+body.density-spacious .message-markdown p {
+  margin-bottom: 10px;
+}
+
+body.density-spacious .code-block-wrapper {
+  margin: 12px 0;
+}
+
+body.density-spacious .code-block-wrapper pre {
+  padding: 16px 48px 16px 16px;
+}
+
+/* Code font size from config */
+.message-markdown code,
+.message-markdown pre {
+  font-size: var(--deja-claude-code-font-size, 14px);
+}

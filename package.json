@@ -1,0 +1,164 @@
+{
+  "name": "deja-claude",
+  "displayName": "Déjà Claude",
+  "description": "Browse, search, and revisit Claude Code chat history",
+  "version": "0.0.1",
+  "publisher": "YOUR_PUBLISHER_NAME",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dejaClaude",
+          "title": "Déjà Claude",
+          "icon": "media/claude-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "dejaClaude": [
+        {
+          "id": "dejaClaudeTree",
+          "name": "Chat History"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dejaClaude.refresh",
+        "title": "Déjà Claude: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dejaClaude.reindex",
+        "title": "Déjà Claude: Reindex Chat History"
+      },
+      {
+        "command": "dejaClaude.search",
+        "title": "Déjà Claude: Search Chats"
+      },
+      {
+        "command": "dejaClaude.searchRecent",
+        "title": "Déjà Claude: Search Recent (Last 7 Days)",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "dejaClaude.searchTagged",
+        "title": "Déjà Claude: Search Tagged Chats",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "dejaClaude.searchWithCode",
+        "title": "Déjà Claude: Search Chats with Code",
+        "icon": "$(code)"
+      },
+      {
+        "command": "dejaClaude.openChat",
+        "title": "Déjà Claude: Open Chat"
+      },
+      {
+        "command": "dejaClaude.togglePin",
+        "title": "Déjà Claude: Toggle Pin"
+      },
+      {
+        "command": "dejaClaude.tagChat",
+        "title": "Déjà Claude: Add Tags"
+      },
+      {
+        "command": "dejaClaude.exportChat",
+        "title": "Déjà Claude: Export as Markdown"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dejaClaude.refresh",
+          "when": "view == dejaClaudeTree",
+          "group": "navigation"
+        },
+        {
+          "command": "dejaClaude.search",
+          "when": "view == dejaClaudeTree",
+          "group": "filters"
+        },
+        {
+          "command": "dejaClaude.searchRecent",
+          "when": "view == dejaClaudeTree",
+          "group": "filters"
+        },
+        {
+          "command": "dejaClaude.searchTagged",
+          "when": "view == dejaClaudeTree",
+          "group": "filters"
+        },
+        {
+          "command": "dejaClaude.searchWithCode",
+          "when": "view == dejaClaudeTree",
+          "group": "filters"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "dejaClaude.togglePin",
+          "when": "view == dejaClaudeTree && viewItem == chatNode",
+          "group": "inline"
+        },
+        {
+          "command": "dejaClaude.tagChat",
+          "when": "view == dejaClaudeTree && viewItem == chatNode",
+          "group": "inline"
+        },
+        {
+          "command": "dejaClaude.exportChat",
+          "when": "view == dejaClaudeTree && viewItem == chatNode",
+          "group": "inline"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "dejaClaude.search",
+        "key": "ctrl+shift+alt+h",
+        "mac": "cmd+shift+alt+h"
+      }
+    ],
+    "configuration": {
+      "title": "Déjà Claude",
+      "properties": {
+        "dejaClaude.messageDensity": {
+          "type": "string",
+          "enum": ["compact", "comfortable", "spacious"],
+          "enumDescriptions": [
+            "Reduced padding and spacing for dense content",
+            "Default balanced spacing",
+            "Increased padding and spacing for readability"
+          ],
+          "default": "comfortable",
+          "description": "Controls the spacing density of chat messages"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "fuse.js": "^7.0.0",
+    "marked": "^12.0.0"
+  }
+}
